@@ -44,9 +44,9 @@
     </noscript>
     <!-- Early connections to origins that the page hits on every load. The API
          is called with fetch() (CORS), so its preconnect needs `crossorigin`.
-         Place photos redirect from commons.wikimedia.org to thumb.wikimedia.org. -->
+         Photos load from thumb.wikimedia.org. Lighthouse warns above four
+         preconnects, so only the origins used on every load are listed. -->
     <link rel="preconnect" href="https://wanderarmenia-api.vercel.app" crossorigin />
-    <link rel="preconnect" href="https://commons.wikimedia.org" />
     <link rel="preconnect" href="https://thumb.wikimedia.org" />
 
     <link rel="manifest" href="/manifest.json" />

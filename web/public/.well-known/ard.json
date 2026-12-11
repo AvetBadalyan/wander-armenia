@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "name": "Wander Armenia",
+  "description": "A catalogue of Armenian attractions — monasteries, fortresses, museums and mountains.",
+  "home_url": "https://wanderarmenia.vercel.app/",
+  "resources": [
+    {
+      "name": "Explore",
+      "description": "Browse and filter the full catalogue of Armenian attractions.",
+      "url": "https://wanderarmenia.vercel.app/"
+    },
+    {
+      "name": "API",
+      "description": "REST API returning place records with pagination, filtering and facets.",
+      "url": "https://wanderarmenia-api.vercel.app/api"
+    }
+  ]
+}
