@@ -15,6 +15,8 @@ const ModalDialog = React.forwardRef((props, ref) => {
       role="dialog"
       aria-modal="true"
       aria-label={props.header}
+      // Lets the dialog itself receive focus when it opens.
+      tabIndex={-1}
     >
       <header className="modal__header">
         <h2>{props.header}</h2>
@@ -36,16 +38,44 @@ const Modal = (props) => {
 
   const { show, onClose } = props;
 
-  // Escape should close any dialog, not just a click on the backdrop.
+  // Escape closes the dialog. Tab is kept inside it, so keyboard users cannot
+  // wander onto the page behind.
   useEffect(() => {
     if (!show) return;
     const onKeyDown = (event) => {
-      if (event.key === "Escape") onClose?.();
+      if (event.key === "Escape") {
+        onClose?.();
+        return;
+      }
+      if (event.key !== "Tab" || !nodeRef.current) return;
+      const focusable = nodeRef.current.querySelectorAll(
+        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [show, onClose]);
-
+  // Move focus into the dialog when it opens, and give it back to the button
+  // that opened it when it closes.
+  useEffect(() => {
+    if (!show) return;
+    const opener = document.activeElement;
+    nodeRef.current?.focus();
+    return () => opener?.focus?.();
+  }, [show]);
   // Stop the page behind the dialog from scrolling underneath it.
   useEffect(() => {
     if (!show) return;

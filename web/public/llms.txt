@@ -1,0 +1,15 @@
+# Wander Armenia
+
+A catalogue of monasteries, fortresses, museums and mountains worth visiting across Armenia. Users can search, filter by proximity, build day trips, and save places to personal lists.
+
+## Resources
+
+- [Explore places](https://wanderarmenia.vercel.app/)
+- [Sign in / Create account](https://wanderarmenia.vercel.app/auth)
+- [Saved places](https://wanderarmenia.vercel.app/saved)
+- [Contributors](https://wanderarmenia.vercel.app/contributors)
+- [API base](https://wanderarmenia-api.vercel.app/api)
+
+## Content
+
+The catalogue covers historical and natural sites across all Armenian provinces. Each place has a title, region, category (monastery, church, fortress, archaeological site, museum, mountain, lake, waterfall, cave), GPS coordinates, description, Wikipedia source URL, and community-added tags.

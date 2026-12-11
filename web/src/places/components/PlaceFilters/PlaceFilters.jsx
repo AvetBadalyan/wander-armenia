@@ -135,22 +135,23 @@ const PlaceFilters = ({
 
       {nearby.error && <p className="filters__note">{nearby.error}</p>}
 
-      {facets.tags?.length > 0 && (
-        <div className="filters__tags">
-          {facets.tags.slice(0, 12).map(({ tag: name, count }) => (
-            <button
-              type="button"
-              key={name}
-              className={tag === name ? "is-active" : ""}
-              // Clicking the active tag clears it, so the chips work as toggles.
-              onClick={() => update({ tag: tag === name ? "" : name })}
-            >
-              #{name}
-              <span>{count}</span>
-            </button>
-          ))}
-        </div>
-      )}
+      {/* Always render the tags container so the layout reserves the height
+          before facets arrive — eliminates the CLS shift caused by the row
+          appearing late and pushing content down. */}
+      <div className="filters__tags">
+        {facets.tags?.slice(0, 12).map(({ tag: name, count }) => (
+          <button
+            type="button"
+            key={name}
+            className={tag === name ? "is-active" : ""}
+            // Clicking the active tag clears it, so the chips work as toggles.
+            onClick={() => update({ tag: tag === name ? "" : name })}
+          >
+            #{name}
+            <span>{count}</span>
+          </button>
+        ))}
+      </div>
 
       <div className="filters__summary">
         <span>

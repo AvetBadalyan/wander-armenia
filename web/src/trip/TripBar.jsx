@@ -4,7 +4,7 @@ import { useTrip } from "./trip-context";
 import { orderByNearest, totalKm, estimateHours, googleMapsUrl } from "./util/route";
 import { resolveImageUrl } from "../shared/api/client";
 import Button from "../shared/components/FormElements/Button/Button";
-import Map from "../shared/components/UIElements/Map/Map";
+import Map from "../shared/components/UIElements/Map/LazyMap";
 import "./TripBar.scss";
 
 /**

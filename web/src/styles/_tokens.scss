@@ -30,7 +30,7 @@
 
   --text: #f4f4f6;
   --text-muted: #a5a5b5;
-  --text-subtle: #7b7b8c;
+  --text-subtle: #8b8b9c;
 
   --accent: #818cf8;
   --accent-hover: #a5b4fc;
@@ -85,7 +85,7 @@
 
   --text: #16161d;
   --text-muted: #5a5a6b;
-  --text-subtle: #83839a;
+  --text-subtle: #6a6a7e;
 
   --accent: #4f46e5;
   --accent-hover: #4338ca;
@@ -164,6 +164,12 @@
 
   // --- Shape --------------------------------------------------------------
   --radius: 10px;
+  // --- Control sizes --------------------------------------------------------
+  // 44px is the usual minimum touch target; text fields, selects and the
+  // filter buttons all use it so a row of controls lines up.
+  --control-height: 4.4rem;
+  // Small pills (filter tags). Dense on purpose, still above WCAG 2.2's 24px.
+  --chip-height: 3.2rem;
   --radius-pill: 999px;
 
   // --- Motion -------------------------------------------------------------

@@ -6,17 +6,17 @@ import { useSaved } from "../../../shared/context/saved-context";
 import { useTrip } from "../../../trip/trip-context";
 import { useHttpClient } from "../../../shared/hooks/http-hook";
 import { deletePlace } from "../../../shared/api/places";
-import { resolveImageUrl } from "../../../shared/api/client";
+import { resolveImageUrl, withImageWidth } from "../../../shared/api/client";
 import { labelForCategory } from "../../util/categories";
 import Button from "../../../shared/components/FormElements/Button/Button";
 import Modal from "../../../shared/components/UIElements/Modal/Modal";
 import ErrorModal from "../../../shared/components/UIElements/ErrorModal";
 import LoadingSpinner from "../../../shared/components/UIElements/LoadingSpinner/LoadingSpinner";
-import Map from "../../../shared/components/UIElements/Map/Map";
+import Map from "../../../shared/components/UIElements/Map/LazyMap";
 import Avatar from "../../../shared/components/UIElements/Avatar/Avatar";
 import "./PlaceCard.scss";
 
-const PlaceCard = ({ place, onDeleted, onSelectTag }) => {
+const PlaceCard = ({ place, onDeleted, onSelectTag, priority = false }) => {
   const auth = useAuth();
   const saved = useSaved();
   const trip = useTrip();
@@ -106,9 +106,14 @@ const PlaceCard = ({ place, onDeleted, onSelectTag }) => {
         <div className="place-card__media">
           {imageUrl && !imageFailed ? (
             <img
-              src={imageUrl}
-              alt={place.title}
-              loading="lazy"
+              src={withImageWidth(imageUrl, 500)}
+              srcSet={`${withImageWidth(imageUrl, 500)} 500w, ${withImageWidth(imageUrl, 960)} 960w`}
+              sizes="(min-width: 700px) 400px, 100vw"
+              // Decorative: the title right below already names the place.
+              alt=""
+              // The first card is the likely LCP image, so it loads right away.
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : undefined}
               onError={() => setImageFailed(true)}
             />
           ) : (
@@ -126,7 +131,7 @@ const PlaceCard = ({ place, onDeleted, onSelectTag }) => {
         </div>
 
         <div className="place-card__body">
-          <h3 className="place-card__title">{place.title}</h3>
+          <h2 className="place-card__title">{place.title}</h2>
           <p className="place-card__region">
             {place.region}
             {place.year ? ` · ${place.year}` : ""}
@@ -169,6 +174,7 @@ const PlaceCard = ({ place, onDeleted, onSelectTag }) => {
           ) : (
             <Link to="/auth" className="place-card__controls-prompt">
               Sign in to save places
+              <span className="sr-only"> ({place.title})</span>
             </Link>
           )}
 

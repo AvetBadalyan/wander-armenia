@@ -13,6 +13,10 @@
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
   overflow: hidden;
+  // The container only takes focus so keyboard users start inside the dialog.
+  &:focus {
+    outline: none;
+  }
 }
 
 .modal--wide {

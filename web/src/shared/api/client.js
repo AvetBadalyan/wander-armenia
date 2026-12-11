@@ -36,6 +36,14 @@ export const resolveImageUrl = (image) => {
   return `${ASSET_URL}/${normalized.replace(/^\/+/, "")}`;
 };
 
+/**
+ * Wikimedia "Special:FilePath" links take a `width` parameter and return a
+ * resized copy. The catalogue stores them at width=1200, far more than a card
+ * needs, so this swaps in a smaller width. Any other URL comes back unchanged.
+ */
+export const withImageWidth = (url, width) =>
+  url.includes("Special:FilePath") ? url.replace(/width=\d+/, `width=${width}`) : url;
+
 export const buildQuery = (params = {}) => {
   const search = new URLSearchParams();
   Object.entries(params).forEach(([key, value]) => {

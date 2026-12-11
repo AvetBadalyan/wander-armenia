@@ -9,7 +9,7 @@ import { useServerStatus } from "../../shared/context/server-context";
 import { useUserLocation } from "../../shared/context/location-context";
 import PlaceFilters from "../components/PlaceFilters/PlaceFilters";
 import PlaceGrid from "../components/PlaceGrid/PlaceGrid";
-import Map from "../../shared/components/UIElements/Map/Map";
+import Map from "../../shared/components/UIElements/Map/LazyMap";
 import Pagination from "../../shared/components/UIElements/Pagination/Pagination";
 import Button from "../../shared/components/FormElements/Button/Button";
 import ErrorModal from "../../shared/components/UIElements/ErrorModal";
@@ -176,10 +176,11 @@ const Explore = () => {
       <header className="page__header explore__header">
         <div>
           <h1>Find your next day out in Armenia</h1>
+          {/* Fixed copy: text that changes once the facets load would push the
+              whole page down. The result count is shown in the filter bar. */}
           <p>
-            {facets.total > 0
-              ? `${facets.total} monasteries, fortresses, museums and mountains — search them, see what is near you, and build a day around them.`
-              : "Monasteries, fortresses, museums and mountains across Armenia."}
+            Monasteries, fortresses, museums and mountains — search them, see
+            what is near you, and build a day around them.
           </p>
         </div>
         {auth.isLoggedIn && (

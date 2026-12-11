@@ -20,13 +20,34 @@
       content="Find places worth visiting across Armenia, see what is near you, and plan a day around them."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://wanderarmenia.vercel.app/" />
+    <meta property="og:image" content="https://wanderarmenia.vercel.app/favicon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://wanderarmenia.vercel.app/" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Load fonts without blocking render. The onload swap is the standard
+         technique: the browser downloads the stylesheet in the background
+         (as a print resource) then switches it to 'all' once it arrives. -->
     <link
+      rel="preload"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
-      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <!-- Early connections to origins that the page hits on every load. The API
+         is called with fetch() (CORS), so its preconnect needs `crossorigin`.
+         Place photos redirect from commons.wikimedia.org to thumb.wikimedia.org. -->
+    <link rel="preconnect" href="https://wanderarmenia-api.vercel.app" crossorigin />
+    <link rel="preconnect" href="https://commons.wikimedia.org" />
+    <link rel="preconnect" href="https://thumb.wikimedia.org" />
 
     <link rel="manifest" href="/manifest.json" />
 
